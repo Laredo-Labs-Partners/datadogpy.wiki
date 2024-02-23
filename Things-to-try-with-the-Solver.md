@@ -30,7 +30,36 @@ Remove dogshell's special casing for OSError 3 and raise even in this case
 Change the default port to 8177 and update the docs
 ````
 
+### Clean up test
+````
+Fix the threadstats tests in the places where `event2_title` is given the string "Event 1 title"
+````
 
+### Extend a test
+````
+Add some double-slash test cases to the URL format tests
+````
+
+### A bit of fun
+````
+Release the next version, with the main changes being "Bugs fixed by Laredo Labs' Solver"
+````
+
+### A small update
+````
+Change the permissions API version to 3
+````
+
+### Add a cmd line option
+````
+Add a new "verbose" command line arg to the shell
+````
+
+### A maintenance task
+````
+Add modern type hints to all of the resources mixins
+````
+Note: some cases may be missed due to us artificially limiting generation length at the service side for responsiveness.
 
 ## Real issues
 
