@@ -151,3 +151,140 @@ Then, try this more direct followup after the Solver doesn't quite fix what was 
 ````
 Include traceback information in the error as requested.
 ````
+
+### #731
+Doesn't quite figure out how to solve the problem, but does add a credible test for the happy path described by the reporter.
+````
+Template variables not detected in API /api/v1/graph/embed
+**Describe the bug** Template variables not detected in API /api/v1/graph/embed Using a more complete "graph_json", not detect: template_variables
+
+Working code:
+
+```python
+graph_json = {
+    "requests": [{
+        "q": "avg:jvm.non_heap_memory{env:$env,service:$service}"
+    },
+    {
+        "q": "max:jvm.non_heap_memory{env:$env,service:$service}"
+    }],
+    "viz": "timeseries",
+    "events": []
+}
+
+graph_json = json.dumps(graph_json)
+
+response = api.Embed.create(
+    graph_json=graph_json,
+    timeframe="1_hour",
+    size="medium",
+    legend="no"
+)
+```
+
+But if a use JSON exported form, Dashboard -> Edit Widget -> JSON
+
+like>
+
+```json
+graph_json = {
+    "viz": "timeseries",
+    "requests": [
+        {
+            "style": {
+                "palette": "grey",
+                "type": "dashed",
+                "width": "normal"
+            },
+            "type": "line",
+            "response_format": "timeseries",
+            "queries": [
+                {
+                    "data_source": "metrics",
+                    "name": "query1",
+                    "q": "max:jvm.heap_memory{env:$env,service:$service}"
+                },
+                {
+                    "data_source": "metrics",
+                    "name": "query2",
+                    "q": "min:jvm.heap_memory{env:$env,service:$service}"
+                }
+            ]
+        },
+        {
+            "style": {
+                "palette": "warm",
+                "type": "solid",
+                "width": "thin"
+            },
+            "type": "line",
+            "response_format": "timeseries",
+            "queries": [
+                {
+                    "data_source": "metrics",
+                    "name": "query1",
+                    "q": "max:jvm.heap_memory_max{env:$env,service:$service}"
+                }
+            ]
+        },
+        {
+            "style": {
+                "palette": "grey",
+                "type": "solid",
+                "width": "normal"
+            },
+            "type": "line",
+            "response_format": "timeseries",
+            "queries": [
+                {
+                    "data_source": "metrics",
+                    "name": "query1",
+                    "q": "avg:jvm.heap_memory{env:$env,service:$service}"
+                }
+            ]
+        }
+    ]
+}
+```
+
+Not detect template variables ! Returns: `{'embed_id': 'XX', 'template_variables': [ ], 'html': ".........."} `
+
+**Expected behavior** API must need 'template_variables'
+
+**Screenshots** I get JSON from ![image](https://user-images.githubusercontent.com/515675/181020130-bc25e075-550b-49eb-b1d8-fb1efe09117c.png)
+
+**Environment and Versions (please complete the following information):** A clear and precise description of your setup: Python 3.8 certifi==2022.6.15 charset-normalizer==2.1.0 datadog==0.44.0 idna==3.3 requests==2.28.1 urllib3==1.26.11
+
+**Additional context** Add any other context about the problem here.
+
+
+````
+
+
+### #805
+````
+Support the standard DD_DOGSTATSD_URL environment variable
+**Note:**
+
+**Is your feature request related to a problem? Please describe.**
+
+Currently the only way to configure a connection to a unix domain socket requires doing this in code for every application.
+
+Some of the other Datadog dogstatsd libraries support the `DD_DOGSTATSD_URL` environment variable for setting either host/port or a unix domain socket. For example https://github.com/DataDog/dogstatsd-ruby gem does this. Also the Datadog Kubernetes operator also automatically adds the `DD_DOGSTATSD_URL` environment variable to a mounted socket into all pods.
+
+**Describe the solution you'd like**
+
+This library should support reading the `DD_DOGSTATSD_URL` environment variable to configure either host/port or unix domain sockets. This will allow configuration outside of code and be consistent with other dogstatsd libraries.
+
+**Describe alternatives you've considered**
+
+Continue setting this in code and therefore being inconsistent with other Datadog libraries.
+
+**Additional context** Add any other context or screenshots about the feature request here.
+
+
+````
+The docs are right and the test is useful, but it doesn't quite actually _implement_ the change. Try this as a followup:
+````
+Read the `DD_DOGSTATSD_URL` environment variable and use it to override the `socket_path`
+````
