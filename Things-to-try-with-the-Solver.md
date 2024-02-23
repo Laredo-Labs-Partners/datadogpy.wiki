@@ -8,12 +8,33 @@ After pasting the text, press the `Solve` button with your mouse or use the keyb
 
 ## Direct instructions
 
-These examples consist of short, direct instructions that the Solver is expected to follow fairly straightforwardly. We've included the issue text verbatim (every character) as filed.
+These examples consist of short, direct instructions that the Solver is expected to follow fairly straightforwardly.
+
+### Linter cfg update
+````
+Update the max line length for our linter to 160
+````
+
+### Host rewriting rule
+````
+Add another `api_host` rewriting rule for `us2.datadoghq.com`
+````
+
+### Remove workaround
+````
+Remove dogshell's special casing for OSError 3 and raise even in this case
+````
+
+### Change the default port
+````
+Change the default port to 8177 and update the docs
+````
+
 
 
 ## Real issues
 
-These examples are taken from the [current backlog of issues](https://github.com/DataDog/datadogpy/issues) at the upstream project.
+These examples are taken from the [current backlog of issues](https://github.com/DataDog/datadogpy/issues) at the upstream project. We've included the issue text verbatim (every character) as filed.
 
 ### #693
 
