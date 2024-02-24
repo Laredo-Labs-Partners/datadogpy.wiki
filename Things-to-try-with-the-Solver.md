@@ -2,7 +2,7 @@
 
 Welcome! This page contains several interesting (and not-so-interesting) cases to try with Laredo Labs' **Solver** and this repository, `datadogpy`. It is an unmodified public fork that is up-to-date with its `upstream` as of February 21, 2024.
 
-In each of these cases, copy the included blocks in their entirety. To input them smoothly and easily into the Solver, paste them into the `Task title` input field. The Solver will automatically separate the title from the text on the clipboard and populate the `detail...` section as well. Note: when pasting in a new task, you can highlight and paste the text directly in the `Task title` field regardless of the contents of the `detail...` field; the Solver will automatically clear and replace its contents.
+In each of these cases, copy the included blocks in their entirety. To input them smoothly and easily into the Solver, paste them into the `Task title` input field. The Solver will automatically separate the title from the text on the clipboard and populate the `detail...` section as well. Note: when pasting in a new task after having already executed one, you can highlight and paste the text directly in the `Task title` field without clearing the `detail...` field; the Solver will automatically clear and replace its contents.
 
 After pasting the text, press the `Solve` button with your mouse or use the keyboard shortcuts (Mac) <kbd>⌘ command</kbd> + <kbd>return</kbd> or (PC) <kbd>control</kbd> + <kbd>enter</kbd> to start Solving.
 
